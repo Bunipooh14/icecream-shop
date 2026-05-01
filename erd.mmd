@@ -1,0 +1,37 @@
+erDiagram
+    USERS ||--o{ ORDERS : places
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : "included in"
+
+    USERS {
+        int id PK
+        string name
+        string email
+        string password
+        string role
+    }
+
+    PRODUCTS {
+        int id PK
+        string name
+        float price
+        string image
+    }
+
+    ORDERS {
+        int id PK
+        string name
+        string email
+        string phone
+        string address
+        float total
+        timestamp order_date
+    }
+
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        string product_name
+        int quantity
+        float price
+    }

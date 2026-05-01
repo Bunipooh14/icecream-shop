@@ -1,0 +1,11 @@
+graph LR
+    User((User)) -- "Select Products" --> System[Ice Cream Delights System]
+    User -- "Enter Details" --> System
+    System -- "Store User/Order" --> DB[(MySQL Database)]
+    DB -- "Product Data" --> System
+    System -- "Order Confirmation" --> User
+    
+    Admin((Admin)) -- "Login" --> System
+    System -- "Sales Stats" --> Admin
+    Admin -- "Update Products" --> System
+    System -- "CRUD Operations" --> DB

@@ -1,0 +1,17 @@
+graph TD
+    Start([Start]) --> Visit[Visit Website]
+    Visit --> Browse[Browse Products]
+    Browse --> AddCart[Add to Cart]
+    AddCart --> ViewCart{View Cart?}
+    ViewCart -- No --> Browse
+    ViewCart -- Yes --> Checkout[Proceed to Checkout]
+    Checkout --> FillForm[Fill Customer Details]
+    FillForm --> SaveOrder[Save Order to Database]
+    SaveOrder --> Success([Order Success])
+    
+    Visit --> Login{Login?}
+    Login -- Yes --> AdminCheck{Is Admin?}
+    AdminCheck -- Yes --> AdminDash[Admin Dashboard]
+    AdminCheck -- No --> Browse
+    AdminDash --> Manage[Manage Products/Orders]
+    Manage --> End([End])
